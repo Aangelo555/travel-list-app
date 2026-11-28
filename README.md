@@ -4,7 +4,7 @@ A packing list web app built with React for C304 Cloud Application Development a
 
 You can add the things you need to pack, tick them off as you pack them, remove them, and search through your list. The footer keeps track of how much you've packed so far.
 
-**Live site:** [add your Vercel link here]
+**Live site:** [travel-list-app-pi.vercel.app](https://travel-list-app-pi.vercel.app)
 
 ## Features
 
