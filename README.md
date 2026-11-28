@@ -1,70 +1,52 @@
-# Getting Started with Create React App
+# My Travel List
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A packing list web app built with React for C304 Cloud Application Development at Republic Polytechnic.
 
-## Available Scripts
+You can add the things you need to pack, tick them off as you pack them, remove them, and search through your list. The footer keeps track of how much you've packed so far.
 
-In the project directory, you can run:
+**Live site:** [add your Vercel link here]
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Add items** with a quantity and a description
+- **Mark as packed** by ticking the checkbox, which crosses the item out
+- **Delete items** you don't need anymore
+- **Search** to quickly find an item in your list
+- **Packing stats** that show the total items, how many are packed, and the percentage done
+- Works on both desktop and mobile
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Built with
 
-### `npm test`
+- React (useState, props, components)
+- JavaScript
+- CSS
+- Deployed on Vercel
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Components
 
-### `npm run build`
+| Component | What it does |
+|---|---|
+| `App` | Holds the items list in state and has the add, delete and toggle functions |
+| `Logo` | The page title |
+| `Form` | Lets the user type an item and pick a quantity, then sends it up to App |
+| `PackingList` | Shows the list and has the search bar |
+| `Item` | One row with a checkbox, the item text and a delete button |
+| `Stats` | Works out and shows the packing progress |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Running it locally
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+git clone https://github.com/Aangelo555/travel-list-app.git
+cd travel-list-app
+npm install
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Then open [http://localhost:3000](http://localhost:3000).
 
-### `npm run eject`
+## Credits
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Starter code from the C304 lesson materials
+- Hero photo from [Unsplash](https://unsplash.com)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Made by Angelo Howe De Leon
