@@ -1,5 +1,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap");
 
+/* ---------- colours ---------- */
+
+:root {
+  --bg: #f6f5f1;
+  --white: #ffffff;
+  --ink: #141413;
+  --soft: #63605a;
+  --faint: #8e8a81;
+  --line: #e2dfd7;
+  --sea: #17647f;
+  --photo: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80");
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 /* ---------- base ---------- */
 
 * {
@@ -13,7 +27,10 @@ html {
 }
 
 body {
+  font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   font-size: 1.6rem;
+  color: var(--ink);
+  background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -28,24 +45,30 @@ input {
   outline: none;
 }
 
-/* ---------- layout: hero on top, list left, stats right ---------- */
+/* ---------- page layout ---------- */
+/* hero across the top, progress on the left, form + list on the right */
 
 .app {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 34rem;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   grid-template-areas:
     "hero hero"
-    "form stats"
-    "list stats";
+    "stats form"
+    "stats list";
   align-items: start;
-  column-gap: 2.4rem;
-  max-width: 120rem;
+  column-gap: 8rem;
+  width: 100%;
+  max-width: 156rem;
   margin: 0 auto;
-  padding: 1.6rem 1.6rem 8rem;
+  padding: 3.2rem 4.8rem 12rem;
 }
 
 .hero {
   grid-area: hero;
+}
+
+.stats {
+  grid-area: stats;
 }
 
 .add-form {
@@ -56,122 +79,268 @@ input {
   grid-area: list;
 }
 
-.stats {
-  grid-area: stats;
-  position: sticky;
-  top: 2.4rem;
-}
-
-/* ---------- hero ---------- */
+/* ---------- hero: title left, photo right ---------- */
 
 .hero {
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 2.4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: 1fr auto auto auto;
+  column-gap: 4.8rem;
+  margin-bottom: 5.6rem;
+}
+
+/* the photo */
+.hero::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / 3;
+  height: clamp(32rem, 46vh, 52rem);
+  border-radius: 1.6rem;
+  background-color: #cfdfe3;
+  background-image: var(--photo);
+  background-size: cover;
+  background-position: 40% center;
+  animation: reveal 1.4s var(--ease) both;
 }
 
 h1 {
-  position: relative;
-  line-height: 0.9;
-  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  font-size: clamp(7.2rem, 9vw, 14.4rem);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  animation: rise 1s 0.1s var(--ease) both;
 }
 
-/* ---------- ticker ---------- */
+.subtitle {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: 40rem;
+  margin-top: 3.2rem;
+  font-size: 2rem;
+  line-height: 1.4;
+  color: var(--soft);
+  animation: rise 1s 0.2s var(--ease) both;
+}
 
+/* small photo credit under the photo */
+.hero::before {
+  content: "Photo via Unsplash";
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  color: var(--faint);
+}
+
+/* moving strip under the hero */
 .ticker {
-  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin-top: 4rem;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   overflow: hidden;
   white-space: nowrap;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  animation: rise 1s 0.3s var(--ease) both;
 }
 
 .ticker-track {
   display: inline-flex;
-  animation: scroll 30s linear infinite;
+  animation: scroll 40s linear infinite;
 }
 
 .ticker-track span {
-  padding: 0 2.4rem;
+  padding-left: 4rem;
 }
 
 .ticker-track span::after {
-  content: "✦";
-  margin-left: 4.8rem;
-  opacity: 0.5;
+  content: "/";
+  margin-left: 4rem;
+  color: var(--faint);
 }
 
-/* ---------- form ---------- */
+/* ---------- progress (left column) ---------- */
+
+.stats {
+  position: sticky;
+  top: 4rem;
+  animation: rise 1s 0.35s var(--ease) both;
+}
+
+.stats-label {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--soft);
+}
+
+.stats-number {
+  margin: 0.8rem 0 2.4rem;
+  font-size: clamp(8rem, 9vw, 14rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--sea);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  height: 0.4rem;
+  margin-bottom: 1.6rem;
+  border-radius: 1rem;
+  background-color: var(--line);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 1rem;
+  background-color: var(--sea);
+  transition: width 0.7s var(--ease);
+}
+
+.stats em {
+  display: block;
+  max-width: 32rem;
+  font-style: normal;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ---------- add form (right column) ---------- */
 
 .add-form {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 2.4rem;
-  animation: rise 0.9s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  margin-bottom: 5.6rem;
+  animation: rise 1s 0.4s var(--ease) both;
 }
 
 .add-form h3 {
-  white-space: nowrap;
+  flex-basis: 100%;
+  margin-bottom: 1.2rem;
+  font-size: 3.2rem;
   font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.add-form select,
+.add-form input {
+  height: 6rem;
+  font-size: 1.8rem;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .add-form select {
-  height: 5.2rem;
-  padding: 0 1.2rem;
+  width: 8.8rem;
+  padding: 0 1.6rem;
   cursor: pointer;
 }
 
 .add-form input {
   flex: 1;
   min-width: 0;
-  height: 5.2rem;
-  padding: 0 1.6rem;
+  padding: 0 2rem;
+}
+
+.add-form input::placeholder {
+  color: var(--faint);
+}
+
+.add-form select:focus,
+.add-form input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(20, 20, 19, 0.06);
 }
 
 .add-form button {
-  height: 5.2rem;
-  padding: 0 3rem;
-  font-weight: 600;
+  height: 6rem;
+  padding: 0 3.6rem;
+  font-size: 1.7rem;
+  font-weight: 500;
+  border-radius: 1.2rem;
+  background-color: var(--ink);
+  color: var(--white);
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: background-color 0.2s, transform 0.15s;
 }
 
 .add-form button:hover {
-  transform: translateY(-2px);
+  background-color: var(--sea);
 }
 
 .add-form button:active {
-  transform: translateY(0) scale(0.97);
+  transform: scale(0.97);
 }
 
 /* ---------- search + sort ---------- */
 
 .list {
-  animation: rise 0.9s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 1s 0.5s var(--ease) both;
+}
+
+/* heading for the list, matches the form heading */
+.list::before {
+  content: "Your list";
+  display: block;
+  margin-bottom: 1.6rem;
+  font-size: 3.2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
 .list-controls {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 1.6rem;
-}
-
-.list-controls input,
-.list-controls select {
-  height: 4.6rem;
-  font-size: 1.5rem;
-  transition: border-color 0.2s;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .list-controls input {
   flex: 1;
   min-width: 0;
-  padding: 0 1.6rem 0 4.2rem;
+  height: 4.4rem;
+  padding: 0 1.6rem 0 4rem;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2375726a' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: 1.6rem center;
+  background-position: 1.4rem center;
+  transition: border-color 0.2s;
+}
+
+.list-controls input:focus {
+  border-color: var(--ink);
+}
+
+.list-controls input::placeholder {
+  color: var(--faint);
 }
 
 .list-controls select {
-  padding: 0 1.4rem;
+  height: 4.4rem;
+  padding: 0 1.2rem;
+  font-size: 1.5rem;
+  color: var(--soft);
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
   cursor: pointer;
 }
 
@@ -181,20 +350,20 @@ h1 {
   list-style: none;
 }
 
-.list ul:empty {
-  display: none;
-}
-
 .list li {
   display: flex;
   align-items: center;
-  gap: 1.4rem;
-  transition: background-color 0.2s, padding-left 0.25s;
-  animation: slide 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  gap: 2rem;
+  min-height: 8rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 2.4rem;
+  letter-spacing: -0.02em;
+  transition: padding-left 0.3s var(--ease);
+  animation: slide 0.5s var(--ease) both;
 }
 
 .list li:hover {
-  padding-left: 2.8rem;
+  padding-left: 1.2rem;
 }
 
 .list li .name {
@@ -204,88 +373,94 @@ h1 {
 
 .list li .qty {
   min-width: 3.6rem;
-  padding: 0.4rem 0;
-  text-align: center;
-  font-size: 1.3rem;
-  font-weight: 600;
-  border-radius: 10rem;
+  font-size: 1.5rem;
+  color: var(--soft);
   font-variant-numeric: tabular-nums;
 }
 
+.list li:has(input:checked) .name {
+  color: var(--faint);
+}
+
+.list li:has(input:checked) .qty {
+  color: var(--faint);
+}
+
+.list:has(ul:empty)::after {
+  content: "Your list is empty. Items you add will show up here, and you can tick them off as you pack.";
+  display: block;
+  margin-top: 1.6rem;
+  padding: 4rem 3.2rem;
+  border: 1.5px dashed #d3cfc6;
+  border-radius: 1.2rem;
+  text-align: center;
+  font-size: 1.7rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* round checkbox */
 input[type="checkbox"] {
   appearance: none;
   flex-shrink: 0;
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1.5px solid #a9a59c;
   border-radius: 50%;
   cursor: pointer;
-  background-size: 1.3rem;
+  background-size: 1.4rem;
   background-position: center;
   background-repeat: no-repeat;
-  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
-input[type="checkbox"]:active {
-  transform: scale(0.85);
+input[type="checkbox"]:hover {
+  border-color: var(--sea);
 }
 
-/* delete button shows the emoji as a plain x */
+input[type="checkbox"]:checked {
+  background-color: var(--sea);
+  border-color: var(--sea);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E");
+  animation: pop 0.3s ease;
+}
+
+/* delete shows the emoji as a plain x */
 .list li button {
-  width: 3.2rem;
-  height: 3.2rem;
+  width: 4rem;
+  height: 4rem;
   border-radius: 50%;
   font-size: 0;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
+  transition: background-color 0.2s, transform 0.3s var(--ease);
 }
 
 .list li button::after {
   content: "×";
-  font-size: 2.2rem;
-  line-height: 3.2rem;
+  font-size: 2.4rem;
+  line-height: 4rem;
+  color: var(--faint);
 }
 
 .list li button:hover {
+  background-color: var(--white);
   transform: rotate(90deg);
 }
 
-/* ---------- stats card ---------- */
-
-.stats {
-  animation: rise 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.list li button:hover::after {
+  color: var(--ink);
 }
 
-.stats-label {
-  font-size: 1.4rem;
-  font-weight: 500;
-}
+/* ---------- sign off at the bottom ---------- */
 
-.stats-number {
-  font-size: 10.4rem;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  margin: 0.8rem 0 2rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.progress {
-  height: 0.8rem;
-  border-radius: 1rem;
-  overflow: hidden;
-  margin-bottom: 1.6rem;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 1rem;
-  transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.stats em {
-  display: block;
-  font-style: normal;
-  font-size: 1.5rem;
-  line-height: 1.5;
+.app::after {
+  content: "Made by Angelo for C304 Cloud Application Development";
+  grid-column: 1 / -1;
+  margin-top: 12rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.3rem;
+  color: var(--faint);
 }
 
 /* ---------- animations ---------- */
@@ -293,7 +468,7 @@ input[type="checkbox"]:active {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -301,14 +476,25 @@ input[type="checkbox"]:active {
   }
 }
 
-@keyframes slide {
+@keyframes reveal {
   from {
     opacity: 0;
-    transform: translateX(-12px);
+    clip-path: inset(12% 0 0 0 round 1.6rem);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    clip-path: inset(0 0 0 0 round 1.6rem);
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -321,6 +507,12 @@ input[type="checkbox"]:active {
   }
 }
 
+@keyframes pop {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
@@ -328,280 +520,97 @@ input[type="checkbox"]:active {
   }
 }
 
-/* ---------- tablets and phones: one column ---------- */
+/* ---------- tablets ---------- */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .app {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "hero"
-      "form"
       "stats"
+      "form"
       "list";
-    padding: 1rem 1rem 6rem;
+    padding: 2rem 2.4rem 8rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    margin-bottom: 4.8rem;
+  }
+
+  .hero::after {
+    grid-column: 1;
+    grid-row: 1;
+    height: 32rem;
+  }
+
+  .app::after {
+    margin-top: 8rem;
+  }
+
+  h1 {
+    grid-row: 3;
+  }
+
+  .subtitle {
+    grid-row: 4;
+    margin-top: 2rem;
+  }
+
+  .hero::before {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    margin: 1rem 0 3.2rem;
+  }
+
+  .ticker {
+    grid-row: 5;
+    margin-top: 3.2rem;
+    font-size: 2rem;
   }
 
   .stats {
     position: static;
-    margin-bottom: 2.4rem;
+    margin-bottom: 4.8rem;
   }
 
   .stats-number {
-    font-size: 7.2rem;
+    font-size: 9.6rem;
+  }
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 600px) {
+  .hero::after {
+    height: 22rem;
   }
 
-  .add-form {
-    flex-wrap: wrap;
+  h1 {
+    font-size: 5.6rem;
   }
 
-  .add-form h3 {
-    flex-basis: 100%;
+  .subtitle {
+    font-size: 1.7rem;
+  }
+
+  .add-form h3,
+  .list::before {
+    font-size: 2.4rem;
   }
 
   .add-form button {
     width: 100%;
   }
 
-  .list-controls {
-    flex-direction: column;
-  }
-
-  .list-controls input {
-    flex: none;
+  .list li {
+    min-height: 6.8rem;
+    font-size: 2rem;
   }
 
   .list li:hover {
-    padding-left: 2rem;
-  }
-}
-
-/* ---------- theme: coast ---------- */
-
-:root {
-  --bg: #f3f2ee;
-  --card: #ffffff;
-  --ink: #0f0f0f;
-  --soft: #6f6c66;
-  --line: #ebe8e1;
-  --sea: #1c6e8c;
-  --hero: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80");
-}
-
-body {
-  font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  color: var(--ink);
-  background-color: var(--bg);
-}
-
-/* hero photo slowly zooms in */
-.hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 62vh;
-  border-radius: 2.4rem;
-  background-color: #1d4b5c;
-  color: #ffffff;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05) 55%), var(--hero);
-  background-size: cover;
-  background-position: center 60%;
-  animation: zoom 20s ease-out both;
-}
-
-h1 {
-  padding: 0 4rem 2.8rem;
-  font-size: clamp(6rem, 10vw, 14rem);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-}
-
-.ticker {
-  padding: 1.6rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  background-color: rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(6px);
-  font-size: 1.5rem;
-  font-weight: 500;
-}
-
-/* form */
-.add-form {
-  padding: 1rem 1rem 1rem 2.4rem;
-  background-color: var(--card);
-  border-radius: 1.6rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 40px -24px rgba(0, 0, 0, 0.35);
-}
-
-.add-form h3 {
-  font-size: 1.6rem;
-  color: var(--soft);
-  padding-right: 1.2rem;
-  border-right: 1px solid var(--line);
-}
-
-.add-form input {
-  border-left: 1px solid var(--line);
-}
-
-.add-form button {
-  border-radius: 1rem;
-  background-color: var(--ink);
-  color: #ffffff;
-}
-
-.add-form button:hover {
-  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
-}
-
-/* search + sort */
-.list-controls input,
-.list-controls select {
-  border-radius: 1.2rem;
-  background-color: var(--card);
-  border: 1px solid var(--line);
-}
-
-.list-controls input {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236f6c66' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
-}
-
-.list-controls input:focus,
-.list-controls select:focus {
-  border-color: var(--ink);
-}
-
-/* list */
-.list ul {
-  background-color: var(--card);
-  border-radius: 1.6rem;
-  overflow: hidden;
-}
-
-.list li {
-  padding: 1.8rem 2rem;
-  font-size: 1.9rem;
-  font-weight: 500;
-}
-
-.list li + li {
-  border-top: 1px solid var(--line);
-}
-
-.list li:hover {
-  background-color: #fafaf7;
-}
-
-.list li .qty {
-  background-color: #e5f0f4;
-  color: var(--sea);
-}
-
-.list li:has(input:checked) .name {
-  color: #b5b1a9;
-}
-
-.list:has(ul:empty)::after {
-  content: "Nothing on your list yet.";
-  display: block;
-  padding: 5.6rem 0;
-  text-align: center;
-  color: var(--soft);
-  background-color: var(--card);
-  border-radius: 1.6rem;
-}
-
-input[type="checkbox"] {
-  border: 1.5px solid #c9c5bd;
-}
-
-input[type="checkbox"]:hover {
-  border-color: var(--sea);
-}
-
-input[type="checkbox"]:checked {
-  background-color: var(--sea);
-  border-color: var(--sea);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E");
-}
-
-.list li button::after {
-  color: #b5b1a9;
-}
-
-.list li button:hover {
-  background-color: var(--bg);
-}
-
-/* stats card */
-.stats {
-  padding: 2.8rem;
-  border-radius: 1.6rem;
-  background-color: var(--card);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 40px -24px rgba(0, 0, 0, 0.35);
-}
-
-.stats-label {
-  color: var(--soft);
-}
-
-.stats-number {
-  font-weight: 500;
-  color: var(--sea);
-}
-
-.progress {
-  background-color: #e5f0f4;
-}
-
-.progress-fill {
-  background-color: var(--sea);
-}
-
-.stats em {
-  color: var(--soft);
-}
-
-@keyframes zoom {
-  from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-@media (max-width: 900px) {
-  .hero {
-    min-height: 46vh;
-    border-radius: 1.8rem;
-  }
-
-  h1 {
-    padding: 0 2.4rem 2rem;
-  }
-
-  .add-form {
-    padding: 1.6rem;
-  }
-
-  .add-form h3 {
-    border-right: none;
-  }
-
-  .add-form input {
-    border-left: none;
-    background-color: var(--bg);
-    border-radius: 1rem;
-  }
-
-  .add-form select {
-    background-color: var(--bg);
-    border-radius: 1rem;
+    padding-left: 0;
   }
 }
